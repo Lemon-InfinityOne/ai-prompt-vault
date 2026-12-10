@@ -1,11 +1,14 @@
 # AI Prompt Vault
 
+**→ [Browse the vault as a web page](https://lemon-infinityone.github.io/ai-prompt-vault/)** — every play as a card with its result image, its numbers, and a way to try it.
+
 **Prompts for image generation, video generation, installable skills, and manga — collected, credited, and (in the manga section) actually tested.**
 
 Most prompt libraries scrape thousands of posts and never run a single one. This vault is built differently:
 
 - **Four sections, one vault** — [Image prompts](#image-prompts) · [Video prompts](#video-prompts) · [Skills](#skills) · [Manga prompts](#manga-prompts)
-- **Every entry carries its source** — official example, collected post, or our own production. No mystery prompts.
+- **One play, one prompt** — the vault is organised by play, not by post. When the same play appears in fifty posts, only the highest-engagement version is kept, with its numbers shown.
+- **Every entry carries its source and a result image** — official example, collected post, or our own production. No mystery prompts, no text-only entries.
 - **✅ Tested means tested** — entries marked ✅ were run by the maintainers, and the real output (including what drifted or failed) is documented next to the prompt. Unmarked entries are collected as-is and labelled as such.
 - **Free, no login, copy and go.**
 
