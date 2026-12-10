@@ -40,41 +40,29 @@ Note: a single image that behaves like a mini-storyboard — a good bridge into 
 
 > Create a premium glossy 3D "designer toy" render of the subject(s) using the uploaded image as the only reference. Render one floating head per person (no duplication), cropped cleanly below the jaw with a visible neck and full head comfortably framed. Style: high-quality vinyl figure with ultra-smooth, simplified forms, rounded volumes, and strong glossy reflections across key facial areas. Hair should be sculpted, glossy, and stylized, with embedded playful accessories. Include oversized retro wraparound sunglasses with vibrant, matching frame/lens colors. Use strong studio lighting with pronounced highlights. Background: blue sky with soft clouds.
 
-## Layer Splitting & Live2D Prep (Nano Banana 3) — Collected
+## Layer Splitting (Nano Banana 3) — Collected
 
-The breakout play of December 2026: one instruction splits a finished illustration into usable layers for Live2D rigging, outfit swaps and compositing. Engagement data collected from X on 2026-12-10.
+The breakout play of December 2026: one instruction splits a finished illustration into separated layers, the starting point for Live2D rigging, outfit swaps and compositing. One play, one prompt: the strongest variant found (the same play in its most-liked form, a character split followed by an outfit swap, pulled 611 likes and 585 bookmarks: https://x.com/notoro_ai/status/2130477526321618957).
 
-### Split a Character and Generate Replacement Outfits — Collected (@notoro_ai)
+### Split One Image into Background / Character / Items / OpenPose / Depth Map — Collected (@riddi0908)
 
-Three Japanese instructions used in sequence: ① split the character into body, hair, eyes, brows, mouth, nose, outfit, accessories and held items; ② generate a new outfit without changing the character's outline, features or accessory motifs, same pose, same body type, same framing; ③ fit the new outfit exactly to the reference's pose, body, framing and perspective. (Third instruction truncated in the archived case page.)
+![Layer splitting result](assets/nb3-layers.jpg)
 
-Data: 611 likes, 585 bookmarks, 27,878 views (posted 2026-12-09). Source: https://x.com/notoro_ai/status/2130477526321618957
+> 背景、人物、人物が着けているもの（アングルを維持）、OpenPose、Depth Mapで分けます
+
+Data: 182 likes, 190 bookmarks, 12,825 views (posted 2026-12-09). Source: https://x.com/riddi0908/status/2130465534869410204
+
+## Sprite Sheets (Nano Banana 3) — Collected
 
 ### Sprite Sheet on a True Transparent Background — Collected (@fofrAI)
+
+![Sprite sheet result](assets/nb3-sprite.jpg)
 
 > Isolated on a transparent background with a true transparent alpha channel (no white background, no checkerboard pattern, no solid backdrop behind the sprites). Create a single 3:4 vertical composite image containing two tightly synchronized zones…
 
 Full prompt in the source post (long-form sprite sheet spec for a red cardinal, 3×3 grid).
 
 Data: 369 likes, 670 bookmarks, 32,890 views (posted 2026-12-10). Source: https://x.com/fofrAI/status/2130742065646682340
-
-### Split One Image into Background / Character / Items / OpenPose / Depth Map — Collected (@riddi0908)
-
-> 背景、人物、人物が着けているもの（アングルを維持）、OpenPose、Depth Mapで分けます
-
-Data: 182 likes, 190 bookmarks, 12,825 views (posted 2026-12-09). Source: https://x.com/riddi0908/status/2130465534869410204
-
-### Split an Illustration into Layers with One Japanese Instruction — Collected (@notoro_ai)
-
-> このイラストをレイヤー分離して
-
-Data: 133 likes, 16 bookmarks, 2,847 views (posted 2026-12-09). Source: https://x.com/notoro_ai/status/2130362727872987549
-
-### Split a Complex Fashion Image into Four Layers — Collected (@ximanuki)
-
-> この画像をレイヤーに分割して
-
-Data: 64 likes, 40 bookmarks, 15,356 views (posted 2026-12-09). Source: https://x.com/ximanuki/status/2130356721843573015
 
 ---
 
