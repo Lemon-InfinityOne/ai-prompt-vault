@@ -8,6 +8,8 @@ The method behind every set: **one character anchor + one style block, repeated 
 
 ## Set 1 — Milo & Biscuit, Modern Gouache ✅ Tested
 
+![Milo and Biscuit, four scenes in modern gouache](assets/milo-gouache-set.jpg)
+
 Character anchor (verbatim in all 4 scenes):
 
 > Milo, a 7-year-old boy with messy chestnut-brown hair, freckles, a green hooded raincoat, mustard-yellow sweater, blue jeans and red sneakers; and Biscuit, a small brown-and-white dog with floppy ears and a red collar.
@@ -38,6 +40,8 @@ Scenes: same four scene sentences as Set 1.
 **Tested result:** the boy held in all four scenes; scene 2 (river) was the most stable. **Defects:** scene 1 grew an extra ownerless hand waving from a window and an unrequested leash; the dog drifted hardest in scene 3 (terrier-like face, ears stopped flopping); the front door changed colour by scene 4; the boy reads about two years older in scene 2. Compared with Set 1: the watercolor look is prettier per single image and weaker as a set — the gouache block's hard palette constraints did more consistency work than the anchor did.
 
 ## Method Note — Crochet / Craft Style Lock ✅ Tested
+
+![Crochet-style market scene from the delivered sample book](assets/emma-market.jpg)
 
 For a handcrafted look, a material style can carry consistency better than a drawing style. Production method used on a delivered sample book: upload one photo of the real child/character as the character reference, lock a named craft style (a crochet picture-book style), then change **only the scene sentence** per page — market, bookshop, riverside. Result: the character's face and knitted texture held across scenes; the one failure was scale (character rendered too large against a bookshop door), fixed by adding one explicit scale sentence ("the girl is half the height of the door") and regenerating that single page. Lesson: fix one panel, not the whole book.
 
