@@ -1,74 +1,116 @@
+<div align="center">
+
+<img src="assets/social-preview.png" alt="AI Prompt Vault" width="100%">
+
 # AI Prompt Vault
 
-**→ [Browse the vault as a web page](https://lemon-infinityone.github.io/ai-prompt-vault/)** — every play as a card with its result image, its numbers, and a way to try it.
+### Copy the prompt. Get this exact result.
 
-**Prompts for image generation, video generation, installable skills, and manga — collected, credited, and (in the manga section) actually tested.**
+**The newest AI model plays — image, video, installable skills, manga — each one a card with the result and the exact prompt that produced it.**
 
-Most prompt libraries scrape thousands of posts and never run a single one. This vault is built differently:
+[**🌐 Browse the vault**](https://lemon-infinityone.github.io/ai-prompt-vault/) · [Image plays](image-prompts.md) · [Video plays](video-prompts.md) · [Skills](skills/README.md) · [Manga sets ✅](manga-prompts.md)
 
-- **Four sections, one vault** — [Image prompts](#image-prompts) · [Video prompts](#video-prompts) · [Skills](#skills) · [Manga prompts](#manga-prompts)
-- **One play, one prompt** — the vault is organised by play, not by post. When the same play appears in fifty posts, only the highest-engagement version is kept, with its numbers shown.
-- **Every entry carries its source and a result image** — official example, collected post, or our own production. No mystery prompts, no text-only entries.
-- **✅ Tested means tested** — entries marked ✅ were run by the maintainers, and the real output (including what drifted or failed) is documented next to the prompt. Unmarked entries are collected as-is and labelled as such.
-- **Free, no login, copy and go.**
+⭐ **Star this repo** — new plays land every few hours, and stars are how you find us again.
 
-Maintained by the team behind [Genify](https://gogenify.com) — the tool that turns a story into an illustrated manga or storybook with the same character on every page. Single-image prompts work in any generator; the manga section is where a sequence of prompts becomes a story, and that is what Genify is built for.
+</div>
 
 ---
 
-## Image Prompts
 
-General text-to-image and image-editing prompts: transformations, posters, grids, portraits, illustration styles.
+## Sound familiar?
 
-→ **[Browse image prompts](image-prompts.md)** — starter set live, collected entries added continuously.
+- *"I copied a prompt from a viral post and got nothing like their picture."*
+- *"My character's face changes every generation. Page 12 is a stranger."*
+- *"A new model dropped yesterday and I don't know what it can actually do yet."*
+- *"Every prompt list I find is 10,000 scraped entries with no result image and no proof."*
+- *"The tutorial shows the result but hides the prompt."*
 
-## Video Prompts
+That's the gap this vault fills: **copy-paste prompts with the result attached, from the newest models, collected while the play is still fresh.** Character consistency prompts, character sheet prompts, image-to-video prompts, manga and storyboard prompt sets — each one traceable to the post it came from.
 
-Text-to-video and image-to-video prompt structures: camera language, first/last-frame control, character-led clips.
+## Why this vault is different
 
-→ **[Browse video prompts](video-prompts.md)**
+Most prompt libraries scrape thousands of posts and never run a single one. Half the prompts don't reproduce the picture next to them. This vault is built the other way:
 
-## Skills
+- 🎯 **Grab and use** — the prompt on every card is the verbatim original that produced that card's image or video, from the same post. Paste it into the model, get that result. No mismatched pairs, no truncated prompts.
+- 🆕 **Newest models first** — Nano Banana 3, HappyWan, GPT Image 2.6, Seedance 2.5, Kling 4.0, FLUX 3.1, Midjourney V9… Plays are collected within days of a model dropping, while they still work better than anyone else's.
+- 🧩 **One small play per card** — layer splitting, outfit boards, relighting, style locks: each trick gets its own card and one prompt. No merged mega-lists.
+- 📊 **Real numbers on every card** — likes, bookmarks, views from the original post, with the author credited and linked. Weak plays don't get in.
+- ✅ **Tested means tested** — the manga section was run by us, defects documented honestly next to the prompt.
+- 🔁 **Updated every 4 hours** — a standing collection loop sweeps for new plays around the clock.
 
-Prompts packaged as **installable agent skills** (SKILL.md format for Claude Code, Cursor and compatible agents) — not text you copy, but capabilities you install once and call by name.
+## Featured plays
 
-→ **[Browse skills](skills/README.md)**
+<table>
+<tr>
+<td width="25%"><img src="assets/nb3-luxcard.jpg" width="100%"><br><b>Swap the brand name, get a luxury card</b><br>Nano Banana 3 · 1,187 likes · 1,138 bookmarks</td>
+<td width="25%"><img src="assets/video-nb3-relight.jpg" width="100%"><br><b>Turn off one lamp at a time</b><br>Nano Banana 3 · 1,478 likes · 1,475 bookmarks</td>
+<td width="25%"><img src="assets/video-happywan-wall.jpg" width="100%"><br><b>Waterfall wall + cow + leaping trout, one shot</b><br>HappyWan · 1,098 likes · 99K views</td>
+<td width="25%"><img src="assets/nb3-pixelbg.jpg" width="100%"><br><b>Classic point-and-click game background</b><br>Nano Banana 3 · one sentence</td>
+</tr>
+</table>
+
+Every card above has its full prompt one click away in the [vault](https://lemon-infinityone.github.io/ai-prompt-vault/).
+
+## The four sections
+
+### 🖼️ Image plays
+Outfit mood boards, retro travel posters, luxury brand cards, 3×3 identity grids, pixel game backgrounds, one-line weirdness. → [Browse](image-prompts.md)
+
+### 🎬 Video plays
+Real clips with their real prompts: multi-reference HappyWan shorts, Seedance character locks, Kling motion transfer, relighting a rainy alley lamp by lamp. → [Browse](video-prompts.md)
+
+### 🛠️ Skills
+Prompts packaged as **installable agent skills** (SKILL.md for Claude Code, Cursor and compatible agents) — not text you copy, capabilities you install once and call by name.
 
 | Skill | What it does |
 | --- | --- |
-| [character-sheet](skills/character-sheet/SKILL.md) | Builds a complete character anchor (appearance, outfit, palette, negative anchors) that keeps one character consistent across images |
-| [storyboard-sequence](skills/storyboard-sequence/SKILL.md) | Turns a short story beat list into a sequence of scene prompts that share one character anchor and one style block |
+| [character-sheet](skills/character-sheet/SKILL.md) | Builds a complete character anchor that keeps one character consistent across images |
+| [storyboard-sequence](skills/storyboard-sequence/SKILL.md) | Turns a story beat list into scene prompts sharing one character anchor and one style block |
 
-## Manga Prompts ✅
+### 📖 Manga & story sets ✅
+The deep section the big libraries barely cover: multi-scene sets where character, outfit and style survive panel to panel, run by us with honest defect notes. → [Browse](manga-prompts.md)
 
-The deep section. Multi-scene manga and picture-story prompt sets where the character, outfit and style must survive from panel to panel — the category the big general libraries barely cover. Every set here was run in production by the maintainers, with honest quality notes: what held, what drifted, what to watch for.
-
-→ **[Browse manga prompts](manga-prompts.md)**
-
-Featured tested set — **Milo & Biscuit, modern gouache** (4 scenes, one boy, one dog, one style block):
-
-> Character anchor: *Milo, a 7-year-old boy with messy chestnut-brown hair, freckles, a green hooded raincoat, mustard-yellow sweater, blue jeans and red sneakers; and Biscuit, a small brown-and-white dog with floppy ears and a red collar.*
->
-> Style block: *Contemporary gouache picture-book illustration: flat bold shapes, limited palette of deep teal, rust orange, mustard and cream, visible dry-brush gouache texture and paper grain, strong silhouettes, confident editorial composition with generous negative space. No soft watercolor wash, no pastel, no photorealism.*
->
-> ✅ Tested result: style and palette held across all 4 scenes; the boy's face, hair and outfit stayed consistent. Honest defect: the dog drifted (ear length and body size vary between scenes) — a dog needs a stronger anchor than one line. Full set and notes in [manga-prompts.md](manga-prompts.md).
-
-**→ [Run a full story sequence like this in Genify](https://gogenify.com)**
-
----
+Featured tested set — **Milo & Biscuit, modern gouache** (4 scenes, one boy, one dog, one style block): style and palette held across all 4 scenes; the dog drifted, and we say so. Full set in [manga-prompts.md](manga-prompts.md).
 
 ## How entries are labelled
 
 | Label | Meaning |
 | --- | --- |
-| ✅ Tested | Maintainers ran it; output and defects documented |
+| ✅ Tested | We ran it; output and defects documented |
 | Official | Published by the model maker as an official example |
-| Collected | Gathered from a public post; original author credited in [SOURCES.md](SOURCES.md), prompt reproduced as published |
-| Template | A reusable structure written by the maintainers, not a single finished prompt |
+| Collected | From a public post; author credited in [SOURCES.md](SOURCES.md), prompt verbatim |
+
+
+## Questions this vault answers
+
+**How do I keep the same character in every AI image?**
+Start from the character-sheet and style-lock plays: one reference image plus a locked description block pasted verbatim, change only the scene. The manga section shows full tested sets where the same character survives scene after scene, and the [character-sheet skill](skills/character-sheet/SKILL.md) builds the anchor for you.
+
+**Where can I find Nano Banana 3 prompts that actually work?**
+The image and video sections collect Nano Banana 3 plays within days of posting — outfit mood boards, luxury brand cards, lamp-by-lamp relighting — each with the exact prompt and the original post's numbers.
+
+**What are good HappyWan / Seedance / Kling video prompts?**
+The video section holds real clips with their real prompts: multi-reference character locks, one-take physics shots, motion transfer from a reference video.
+
+**How do I write a prompt for a manga page or a picture book?**
+The manga section is built for that: character anchor + style block + scene list, tested end to end, defects included.
+
+**Why doesn't a copied prompt reproduce the picture?**
+Usually because the prompt and the picture came from different posts, or the prompt was truncated. Every card here keeps prompt and result from the same post, complete and verbatim.
 
 ## Contributing
 
-Found a prompt worth keeping, or ran one of ours and got a better result? Open an issue or PR with the prompt, the model used, and the output. Tested contributions (prompt + real output + honest notes) are the fastest way in. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a play worth keeping, or ran one of ours and got a better result? Open an issue or PR with the prompt, the model, and the output. Tested contributions (prompt + real output + honest notes) are the fastest way in. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+<div align="center">
+
+Maintained by the team behind **[Genify](https://gogenify.com)** — turn a story into an illustrated manga or storybook with the same character on every page.
+
+**[🌐 Open the vault](https://lemon-infinityone.github.io/ai-prompt-vault/)** · **[Try Genify](https://gogenify.com)**
+
+</div>
 
 ## License
 
