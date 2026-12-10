@@ -27,7 +27,7 @@
   .filters button{font-family:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
   .filters button:hover{border-color:var(--accent);color:var(--accent)}
   .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  section{padding:38px 0 4px}
+  section{padding:60px 0 10px}
   section.hidden{display:none}
   .sec-head{display:flex;align-items:baseline;gap:14px}
   .sec-head h2{font-size:28px;font-weight:800;letter-spacing:-.02em}
@@ -36,7 +36,9 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:16px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--chip)}
-  .card img.wide{aspect-ratio:16/7}
+  .card img.wide{aspect-ratio:16/9}
+  .card img.tall{aspect-ratio:3/4;object-fit:contain;background:#fff}
+  .card video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#111}
   .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
   .tags{display:flex;gap:6px;flex-wrap:wrap}
   .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
@@ -47,7 +49,7 @@
   .prompt-wrap{position:relative}
   .prompt{background:#fbfaf8;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:#3d3a35;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow-y:auto}
   .prompt::before{content:"PROMPT";display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
-  .copy-btn{position:absolute;top:8px;right:8px;font-family:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--ink);color:#fff;cursor:pointer}
+  .copy-btn{position:absolute;top:8px;right:20px;font-family:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--ink);color:#fff;cursor:pointer}
   .copy-btn:hover{background:var(--accent)}
   .copy-btn.done{background:#1e7a3c}
   .meta{font-size:12.5px;color:var(--muted);margin-top:auto}
@@ -96,7 +98,7 @@
     </article>
 
     <article class="card">
-      <img src="assets/nb3-body.jpg" alt="Character body extracted alone, outer outfit removed, transparent background">
+      <img class="tall" src="assets/nb3-body.jpg" alt="Character body extracted alone, outer outfit removed, transparent background">
       <div class="body">
         <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Strip the outfit</span></div>
         <h3>Remove the outfit, keep only the character</h3>
@@ -108,7 +110,7 @@
     </article>
 
     <article class="card">
-      <img src="assets/nb3-outfit-only.jpg" alt="The outfit extracted alone, character removed, ready to overlay">
+      <img class="tall" src="assets/nb3-outfit-only.jpg" alt="The outfit extracted alone, character removed, ready to overlay">
       <div class="body">
         <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Outfit only</span></div>
         <h3>Remove the character, keep only the outfit</h3>
@@ -125,7 +127,7 @@
   <div class="grid">
 
     <article class="card">
-      <img src="assets/nb3-sprite.jpg" alt="3x3 cardinal sprite sheet on transparency with its sound spectrogram below">
+      <img class="tall" src="assets/nb3-sprite.jpg" alt="3x3 cardinal sprite sheet on transparency with its sound spectrogram below">
       <div class="body">
         <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Sprite + sound</span></div>
         <h3>Sprite sheet and its sound spectrogram, one image</h3>
@@ -181,39 +183,92 @@ NO axes, NO L-shaped border lines, NO tick marks, NO gridlines, NO baseline bar,
 </section>
 
 <section class="wrap" id="video" data-cat="video">
-  <div class="sec-head"><h2>Video plays</h2><p>Fill-in templates, one motion per clip.</p></div>
+  <div class="sec-head"><h2>Video plays</h2><p>Real plays from the newest models, prompt included.</p></div>
   <div class="grid">
 
     <article class="card">
-      <img src="assets/video-camera.jpg" alt="Story scene still, the kind of frame you animate with one camera move">
+      <video src="assets/video-happywan-paint.mp4" poster="assets/video-happywan-paint.jpg" autoplay muted loop playsinline></video>
       <div class="body">
-        <div class="tags"><span class="tag">Template</span><span class="tag">Camera</span></div>
-        <h3>Camera language block</h3>
-        <p class="desc">One camera move per clip. Stacking three is how you get mush.</p>
-        <div class="prompt-wrap"><div class="prompt">[Subject and action]. Camera: [slow push-in / steady tracking shot / static tripod shot / gentle handheld sway / slow orbit]. Light: [golden hour / overcast soft light / neon night]. Mood: [one or two words]. No cuts, one continuous shot.</div><button class="copy-btn" type="button">Copy</button></div>
-        <a class="cta ghost" href="video-prompts.md">Full video templates →</a>
+        <div class="tags"><span class="tag">HappyWan</span><span class="tag">Ref image → video</span></div>
+        <h3>Your character, built out of paint</h3>
+        <p class="desc">Feed one character image; paint constructs them feet-to-face while they already move.</p>
+        <div class="prompt-wrap"><div class="prompt">Use @[ref image] as the exact and only appearance reference for the character. Preserve the face, hairstyle, body proportions, outfit, accessories, materials, colors and overall visual style exactly.
+
+Create a fast, mesmerizing cinematic sequence in empty three-dimensional space where the character is built into existence through layered paint construction. No canvas, no floor, no studio, no environment and no pre-existing silhouette.
+
+The construction begins at the feet and progresses upward in one continuous connected flow. Nothing appears all at once and no isolated body part may form independently in empty space. Every newly formed section must grow directly from the section below it, so the character feels physically constructed from the feet upward.
+
+Paint is the construction material itself, not a decorative effect placed on top of the finished character. Fresh paint surges, wraps and deposits itself in successive layers. A first pass creates rough volume. Additional passes refine anatomy, clothing mass and silhouette. Further passes resolve folds, seams, facial structure, hair and surface detail. Once an area is completed, the paint effect disappears there and only the final character material remains. Visible paint exists only at the active construction edge where the next section is still forming.
+
+The character must not remain static during construction. As each new body region forms, it should already begin moving naturally. The feet plant and adjust, the legs shift weight, the hips rotate, the torso twists, the shoulders open, the arms flow, the hands articulate, the neck turns and the head rises into motion as it forms. The growing body should feel alive before completion, as if motion is being born together with the form itself. Hair and clothing should react dynamically to this movement and to the momentum of the paint flow.
+
+Start at the feet with dense paint accumulation forming the shoes and soles, then build upward through the ankles and lower legs. The lower legs extend into the knees and thighs, the thighs into the hips and torso, the torso into the shoulders and arms, the arms into the hands and fingers, then upward through the neck, head, face and hair. Clothing and accessories must emerge from their correct connected locations as part of the same upward progression.
+
+Use different paint behavior for different materials. Thick impasto strokes build major clothing masses and silhouette shapes. Broad painterly passes define anatomy and volume. Narrower brush trails carve seams, folds and accessory contours. Softer blended pigment resolves skin and organic surfaces. Dense glossy paint compresses into metallic or hard costume elements. Hair grows from the completed scalp through elongated flowing strokes that refine into the exact hairstyle from Image 1. All paint colors must come directly from the palette of reference image.
+
+Keep the camera extremely dynamic and cinematic while still following the upward build. Stay close to the active construction front and travel upward with it. Use aggressive vertical rises, fast push-ins, sweeping arcs, tight spirals, whip-like direction changes and macro fly-bys. Skim past wet paint as it becomes solid surface, orbit partially formed anatomy, then continue rising as the next connected section forms above. Frequently shift scale, from extreme close-ups of brush texture becoming fabric weave, skin detail or accessory edges to wider reveals of the partially completed body moving in space.
+
+The motion should build in intensity together with the construction. Early movement can be subtle and structural, then become increasingly expressive as more of the body is completed. By the time the torso and arms are formed, the character should already be performing a fluid, dynamic, visually striking motion rather than waiting in a neutral pose. The final fully formed character should land in a powerful moving reveal, not a static mannequin-like stance.
+
+The face is the final major completion event. The neck and head structure form first, then successive paint layers resolve the facial volume, eyes, nose, lips, skin detail and exact identity from reference image. Hair follows last, growing upward and outward from the completed scalp through flowing paint strokes that settle into the finished hairstyle while still responding to the character's movement.
+
+Keep the entire sequence extremely fast, vertical, detailed and hypnotic. No slow motion, no disconnected floating parts, no teleporting anatomy, no duplicated limbs, no broken anatomy, no redesign, no extra props and no paint effect lingering on already finished surfaces.
+
+Finish at peak momentum as the final facial details, hair strands and costume micro-details lock into place. The last active paint strokes race upward across the remaining unfinished areas, resolve them into their final material state and vanish, leaving only the fully completed character from reference image. in a dynamic final motion beat as the camera performs a final energetic reveal.</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">41 likes · 27 bookmarks · 1,196 views — <a href="https://x.com/aimikoda/status/2130954403641197003">@aimikoda</a></p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
       </div>
     </article>
 
     <article class="card">
-      <img src="assets/video-firstlast.jpg" alt="First frame and last frame of one scene, side by side">
+      <video src="assets/video-seedance-mini.mp4" poster="assets/video-seedance-mini.jpg" autoplay muted loop playsinline></video>
       <div class="body">
-        <div class="tags"><span class="tag">Template</span><span class="tag">First / last frame</span></div>
-        <h3>First-frame to last-frame control</h3>
-        <p class="desc">Lock both ends, allow exactly one motion in between.</p>
-        <div class="prompt-wrap"><div class="prompt">Start exactly on the provided first frame. [One simple motion]. End exactly on the provided last frame. Keep the character's face, outfit and proportions unchanged throughout.</div><button class="copy-btn" type="button">Copy</button></div>
-        <a class="cta ghost" href="video-prompts.md">Full video templates →</a>
+        <div class="tags"><span class="tag">Seedance 2.5</span><span class="tag">One take</span></div>
+        <h3>Miniature person, giant laundry room</h3>
+        <p class="desc">A 1:5 character parkours through a laundry room in one 30-second take, identity locked.</p>
+        <div class="prompt-wrap"><div class="prompt">STYLE: Photorealistic live-action miniature-person FX, cinematic macro photography, ultra-shallow depth of field, realistic household environment, dynamic handheld camera, dramatic practical lighting, realistic physics, highly detailed textures, premium viral commercial aesthetic, 4K.
+
+Create a 30-second cinematic adventure featuring one athletic miniature woman at approximately 1 : 5 scale. Maintain her exact face, hairstyle, outfit, body proportions, shoes and scale consistently throughout.
+
+She begins inside a massive laundry room surrounded by enormous household objects. She sprints across a giant washing machine, jumping over spinning buttons and detergent bottles. A huge laundry basket tips over, sending socks and clothes tumbling across the floor like an avalanche. She runs across the moving pile, using a hanging shirt as a rope to swing toward a massive ironing board.
+
+She lands on the ironing board and races across its surface as a large iron slides toward her. She narrowly jumps over it and grabs a dangling power cord, swinging onto a towering detergent bottle. She climbs over the bottle cap and leaps onto a huge pile of folded towels.
+
+Suddenly, a washing machine door opens and a powerful burst of warm air sends several lightweight clothes flying around her. She grabs a towel, uses it like a parachute for a short controlled glide, and lands on a giant laundry hamper.
+
+She then rides a rolling laundry cart through the room, dodging falling clothes and spinning wheels before jumping onto a massive clothesline. She runs along the line toward a giant window and finally climbs onto the curtain rod, looking across the enormous laundry room as the camera pulls far backward to reveal just how tiny she really is.
+
+Use dynamic macro tracking, dramatic low angles, smooth aerial-style movements, strong foreground parallax, realistic reflections, shadows, depth of field, fabric physics, believable human movement, detailed household textures, seamless transitions and cinematic practical lighting.
+
+SFX: Footsteps, fabric movement, washing-machine hum, buttons clicking, detergent bottles rattling, clothes falling, metal impacts, cart wheels, air rushing, fabric flapping and cinematic impact sounds.
+
+NEGATIVE: Cartoon, anime, toy-like appearance, animation, plastic-looking miniature, duplicated character, face changes, outfit changes, distorted anatomy, floating objects, impossible physics, inconsistent scale, scale changes, teleportation, excessive motion blur, narration, subtitles, watermark.</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">41 likes · 7 bookmarks · 976 views — <a href="https://x.com/harboriis/status/2130613344285634609">@harboriis</a></p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
       </div>
     </article>
 
     <article class="card">
-      <img src="assets/video-story.jpg" alt="Market scene still from a tested story set">
+      <video src="assets/video-kling-cat.mp4" poster="assets/video-kling-cat.jpg" autoplay muted loop playsinline></video>
       <div class="body">
-        <div class="tags"><span class="tag">Template</span><span class="tag">Story to clip</span></div>
-        <h3>Animate a still, keep the style</h3>
-        <p class="desc">Lock the face in a still first; spend the video budget on motion only.</p>
-        <div class="prompt-wrap"><div class="prompt">The same character from the reference image performs [one small action]. Preserve the illustration style exactly — same line work, same palette, no photorealism. Camera static. Loop-friendly ending.</div><button class="copy-btn" type="button">Copy</button></div>
-        <a class="cta" href="https://gogenify.com">Build the keyframes in Genify →</a>
+        <div class="tags"><span class="tag">Kling 4.0</span><span class="tag">Character swap</span></div>
+        <h3>Swap the character, keep the performance</h3>
+        <p class="desc">Reference video + one photo: your cat inherits every move, camera and light untouched.</p>
+        <div class="prompt-wrap"><div class="prompt">Edit the reference video (Video 1).
+
+Replace the cat in the video with the cat from Image 1.
+
+Preserve the exact identity, facial features, fur patterns, colors, body proportions and appearance of the new cat throughout the entire video.
+
+The new cat must follow the original cat's movements, actions and choreography naturally and consistently.
+
+Preserve the original storyline, shot sequence, camera movements, framing, timing, pacing, lighting and environment.
+
+Keep everything else completely unchanged.
+
+Do not modify or regenerate any other elements in the video.</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">83 likes · 3 bookmarks · 3,315 views — <a href="https://x.com/MeenakshiYACS/status/2130595809746211036">@MeenakshiYACS</a></p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
       </div>
     </article>
 
@@ -237,7 +292,7 @@ NO axes, NO L-shaped border lines, NO tick marks, NO gridlines, NO baseline bar,
     </article>
 
     <article class="card">
-      <img src="assets/nb3-outfit.jpg" alt="Character separated cleanly onto a flat background, ready to rig">
+      <img class="tall" src="assets/nb3-outfit.jpg" alt="Character separated cleanly onto a flat background, ready to rig">
       <div class="body">
         <div class="tags"><span class="tag">Skill</span><span class="tag hot">Nano Banana 3</span></div>
         <h3>NB3 Live2D prep skill</h3>
@@ -249,7 +304,7 @@ NO axes, NO L-shaped border lines, NO tick marks, NO gridlines, NO baseline bar,
     </article>
 
     <article class="card">
-      <img src="assets/skill-character.jpg" alt="Character sample made with the vault's character-sheet method">
+      <img class="tall" src="assets/skill-character.jpg" alt="Character sample made with the vault's character-sheet method">
       <div class="body">
         <div class="tags"><span class="tag tested">✅ Ours</span><span class="tag">Skill</span></div>
         <h3>Character sheet &amp; storyboard sequence</h3>
