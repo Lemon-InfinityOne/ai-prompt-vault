@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Prompt Vault — One Play, One Prompt</title>
-<meta name="description" content="A curated vault of AI image, video, skill and manga prompt plays. One play, one prompt, with the result image, the numbers, and a way to try it.">
+<meta name="description" content="Grab-and-use AI prompt plays: one play, one prompt, the exact result image it produces, and a copy button.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,40 +15,38 @@
     --shadow:0 1px 2px rgba(28,26,23,.04),0 12px 32px -12px rgba(28,26,23,.12);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  header{padding:64px 0 4px;text-align:center}
+  header{padding:56px 0 4px;text-align:center}
   .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 14px;border-radius:999px}
-  h1{font-size:50px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:22px 0 14px}
-  .sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto}
-  .principles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 4px}
-  .principles span{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
-  .filterbar{position:sticky;top:0;z-index:20;background:rgba(250,249,247,.92);backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:18px;border-bottom:1px solid var(--line)}
+  h1{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:20px 0 12px}
+  .sub{font-size:17px;color:var(--muted);max-width:620px;margin:0 auto}
+  .filterbar{position:sticky;top:0;z-index:20;background:rgba(250,249,247,.92);backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:20px;border-bottom:1px solid var(--line)}
   .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
   .filters button{font-family:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
   .filters button:hover{border-color:var(--accent);color:var(--accent)}
   .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  section{padding:40px 0 4px}
+  section{padding:38px 0 4px}
   section.hidden{display:none}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
-  .sec-head h2{font-size:29px;font-weight:800;letter-spacing:-.02em}
+  .sec-head{display:flex;align-items:baseline;gap:14px}
+  .sec-head h2{font-size:28px;font-weight:800;letter-spacing:-.02em}
   .sec-head p{color:var(--muted);font-size:15px}
   .subhead{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:26px 0 2px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:16px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--chip)}
   .card img.wide{aspect-ratio:16/7}
-  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
   .tags{display:flex;gap:6px;flex-wrap:wrap}
   .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
   .tag.hot{background:#fdeee7;color:#c2521e}
   .tag.tested{background:#e7f6ec;color:#1e7a3c}
-  .card h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-  .desc{font-size:14.5px;color:var(--muted)}
+  .card h3{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+  .desc{font-size:14px;color:var(--muted)}
   .prompt-wrap{position:relative}
-  .prompt{background:#fbfaf8;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#3d3a35;white-space:pre-wrap;word-break:break-word}
-  .prompt::before{content:"PROMPT — TAP COPY";display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+  .prompt{background:#fbfaf8;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:#3d3a35;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow-y:auto}
+  .prompt::before{content:"PROMPT";display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
   .copy-btn{position:absolute;top:8px;right:8px;font-family:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--ink);color:#fff;cursor:pointer}
   .copy-btn:hover{background:var(--accent)}
   .copy-btn.done{background:#1e7a3c}
@@ -57,20 +55,18 @@
   .cta{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 18px;border-radius:12px;justify-content:center}
   .cta:hover{background:var(--accent)}
   .cta.ghost{background:var(--accent-soft);color:var(--accent)}
-  footer{padding:54px 0 64px;text-align:center;color:var(--muted);font-size:14px}
+  footer{padding:52px 0 60px;text-align:center;color:var(--muted);font-size:14px}
   footer a{color:var(--accent);text-decoration:none;font-weight:600}
-  @media(max-width:640px){h1{font-size:36px}header{padding-top:44px}}
+  @media(max-width:640px){h1{font-size:34px}header{padding-top:42px}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <span class="kicker">AI Prompt Vault</span>
-  <h1>One play. One prompt.<br>One result you can see.</h1>
-  <p class="sub">Most prompt libraries dump thousands of scraped posts. This vault keeps only the plays that are actually moving right now — one representative prompt per play, a result image on every card, the real engagement numbers, and a copy button on every prompt.</p>
-  <div class="principles">
-    <span>One play, one prompt</span><span>Result image on every play</span><span>Copy any prompt in one tap</span><span>Real numbers, collected fresh</span><span>Tested plays marked ✅</span>
-  </div>
+  <h1>Copy the prompt.<br>Get this exact result.</h1>
+  <p class="sub">Every card is one small play: the result image, and the exact prompt that produced it. No merged categories, no walls of text — grab it and use it.</p>
 </header>
+
 <div class="filterbar">
   <div class="wrap filters">
     <button class="active" data-filter="all">All</button>
@@ -80,157 +76,234 @@
     <button data-filter="manga">Manga &amp; story sets ✅</button>
   </div>
 </div>
+
 <section class="wrap" id="image" data-cat="image">
-  <div class="sec-head"><h2>Image plays</h2><p>Collected from live posts, deduplicated by play.</p></div>
-  <p class="subhead">Layer splitting</p>
+  <div class="sec-head"><h2>Image plays</h2><p>Newest model plays, one card each.</p></div>
+
+  <p class="subhead">Layer splitting · Nano Banana 3</p>
   <div class="grid">
+
     <article class="card">
       <img class="wide" src="assets/nb3-layers.jpg" alt="Original illustration, then the split-out background, character and OpenPose skeleton">
       <div class="body">
-        <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Layer splitting</span></div>
-        <h3>Split one image into layers</h3>
-        <p class="desc">The breakout play of December 2026. One instruction splits a finished illustration into background, character, worn items, an OpenPose skeleton and a depth map — the strip above shows the original plus three of the five outputs. This is the starting point for Live2D rigging, outfit swaps and compositing. The same play in its most-liked form (split, then generate a replacement outfit) pulled 611 likes and 585 bookmarks.</p>
+        <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Split into 5</span></div>
+        <h3>One image → background, character, items, pose, depth</h3>
+        <p class="desc">One instruction splits a finished illustration into five production layers.</p>
         <div class="prompt-wrap"><div class="prompt">背景、人物、人物が着けているもの（アングルを維持）、OpenPose、Depth Mapで分けます</div><button class="copy-btn" type="button">Copy</button></div>
-        <p class="meta">182 likes · 190 bookmarks · 12,825 views — <a href="https://x.com/riddi0908/status/2130465534869410204">@riddi0908 on X</a></p>
-        <a class="cta" href="https://gogenify.com">Try this play in Genify →</a>
+        <p class="meta">182 likes · 190 bookmarks · 12,825 views — <a href="https://x.com/riddi0908/status/2130465534869410204">@riddi0908</a></p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
       </div>
     </article>
+
+    <article class="card">
+      <img src="assets/nb3-body.jpg" alt="Character body extracted alone, outer outfit removed, transparent background">
+      <div class="body">
+        <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Strip the outfit</span></div>
+        <h3>Remove the outfit, keep only the character</h3>
+        <p class="desc">Extracts the character alone on transparency, innerwear filled in, pose and face untouched.</p>
+        <div class="prompt-wrap"><div class="prompt">このイラストからキャラクターが着用している外側の衣装（上着、スカート、装飾品など）をすべて取り除き、キャラクター本体のみを抽出してください。抽出部分以外はすべて完全な透過（透明背景）にしてください。外側の衣装の下には、無地のシンプルなタンクトップとショートパンツ（インナーウェア）を着用している状態にし、単独の画像としても自然で健全な服装になるように描画してください。衣装に隠れていた肩、腕、胴体、脚などのボディラインは、元のイラストの絵柄・頭身・塗りのタッチに合わせて自然に補完し、顔・髪型・ポーズ・配置は元のイラストと完全に一致させてください。</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">611 likes · 585 bookmarks · 27,878 views — <a href="https://x.com/notoro_ai/status/2130477526321618957">@notoro_ai</a></p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/nb3-outfit-only.jpg" alt="The outfit extracted alone, character removed, ready to overlay">
+      <div class="body">
+        <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Outfit only</span></div>
+        <h3>Remove the character, keep only the outfit</h3>
+        <p class="desc">The reverse cut: outfit alone on transparency, ready to overlay back on the body layer.</p>
+        <div class="prompt-wrap"><div class="prompt">このイラストからキャラクターの顔、髪、肌、手足などの身体部分をすべて完全に消去し、キャラクターが着用している外側の衣装（服・靴・アクセサリーなど）のみを抽出してください。抽出部分以外はすべて完全な透過（透明背景）にしてください。衣装の配置、サイズ、シワ、影、輪郭の形状は元のイラストと完全に一致させ、後からキャラクター本体レイヤーの上にそのまま重ね合わせられる状態で出力してください。首元や袖口など、体を取り除いたことで見える服の内側（裏地）は自然に補完してください。</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">611 likes · 585 bookmarks · 27,878 views — <a href="https://x.com/notoro_ai/status/2130477526321618957">@notoro_ai</a></p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
+      </div>
+    </article>
+
   </div>
-  <p class="subhead">Game assets</p>
+
+  <p class="subhead">Game assets · Nano Banana 3</p>
   <div class="grid">
+
     <article class="card">
-      <img src="assets/nb3-sprite.jpg" alt="A 3x3 sprite sheet of a red cardinal with a sound spectrogram below it">
+      <img src="assets/nb3-sprite.jpg" alt="3x3 cardinal sprite sheet on transparency with its sound spectrogram below">
       <div class="body">
-        <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Sprite sheet</span></div>
-        <h3>A sprite sheet and its sound, in one image</h3>
-        <p class="desc">One generation produces both halves of a game asset: a 3×3 animation sprite sheet on top, and below it a spectrogram of the sound the creature makes, one segment per frame, timed to match. The prompt below is the archived original for this play (a snake version); the visual above is the same play run on a red cardinal.</p>
-        <div class="prompt-wrap"><div class="prompt">Make a sprite sheet of a green snake walking to the right on a white background, 10 frames. Below it, add a spectrogram chart of the slither sound it makes, one for each frame, using the same timing. Label the chart 'SPECTROGRAM — SLITHER SOUND (10 frames)' and label each section (S1, S2...). Put the frequency (in Hz) on the left side of the chart and time (in seconds) on the bottom.</div><button class="copy-btn" type="button">Copy</button></div>
-        <p class="meta">Visual: <a href="https://x.com/fofrAI/status/2130742065646682340">@fofrAI on X</a> — 369 likes · 670 bookmarks · 32,890 views (collected 2026-12-10). Prompt archived in <a href="https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library">EvoLinkAI's NB3 case library</a>, case nb3-261.</p>
-        <a class="cta" href="https://gogenify.com">Try this play in Genify →</a>
+        <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Sprite + sound</span></div>
+        <h3>Sprite sheet and its sound spectrogram, one image</h3>
+        <p class="desc">9 animation frames on true transparency, spectrogram of the call synced underneath.</p>
+        <div class="prompt-wrap"><div class="prompt">Isolated on a transparent background with a true transparent alpha channel (no white background, no checkerboard pattern, no solid backdrop behind the sprites). Create a single 3:4 vertical composite image containing two tightly synchronized zones:
+
+TOP 75% (EXACT 1:1 SQUARE SPRITE SHEET ON TRUE TRANSPARENT BACKGROUND):
+A vibrant crimson-red northern cardinal with a sharp black face mask and pointed crest, perched steadily on a small mossy pixel woodland twig with two tiny green leaves.
+Arrange exactly 9 sequential animation frames in a strict 3x3 grid of 9 equal invisible square cells, reading left-to-right, top-to-bottom (Row 1: Frames 1, 2, 3; Row 2: Frames 4, 5, 6; Row 3: Frames 7, 8, 9). Crisp 16-bit SNES/GBA pixel art with clean dark pixel outlines, sharp unblurred pixel clusters, rich retro colors, consistent sprite scale, fixed camera viewpoint, and identical invisible ground/anchor level across all 9 frames so the animation loops smoothly without jitter. Keep generous empty transparent margin (at least 15% padding on all four sides) inside every cell so sparks, wings, splashes, flames, or lightning never touch or cross cell boundaries. Zero grid lines, zero cell borders, zero divider rules, zero frame numbers, zero text, zero comic sound words, and zero floating musical note icons anywhere.
+
+Frame-by-frame motion:
+- Frame 1 (top-left, 0-11% time): Cardinal perched quietly in crisp side profile, beak closed, feathers smooth.
+- Frame 2 (top-center, 11-22%): Cardinal puffs its chest slightly and tilts its head upward, preparing to sing, beak still closed.
+- Frame 3 (top-right, 22-33%): First whistled note—beak opens wide, throat puffed, wings lifted slightly.
+- Frame 4 (mid-left, 33-44%): Brief breath between notes—beak nearly closed, tail dipping lightly.
+- Frame 5 (mid-center, 44-56%): Second higher soaring note—beak wide open tilted skyward, wings fluttering excitedly.
+- Frame 6 (mid-right, 56-67%): Quick transition pause—wings tucking half-way in, head leveling.
+- Frame 7 (bottom-left, 67-78%): Third sweeping trill note—beak open wide, crest tall, gentle wing flutter.
+- Frame 8 (bottom-center, 78-89%): Beak snapping shut, wings folding neatly against body.
+- Frame 9 (bottom-right, 89-100%): Cardinal perched calmly and silently back in resting pose.
+
+BOTTOM 25% (FULL-WIDTH 3:1 PURE BLACK STFT AUDIO SPECTROGRAM):
+The bottom 25% of the canvas is a seamless, full-width edge-to-edge pure #000000 solid black rectangular scientific STFT audio spectrogram plot (single continuous uninterrupted time-frequency image from the left edge to the right edge, NOT split into 9 boxes). Horizontal X-axis = linear time synchronized strictly to the 9 sprite frames from Frame 1 at the far left edge (0%) to Frame 9 at the far right edge (100%). Vertical Y-axis = logarithmic frequency from 250 Hz at the bottom edge to 9600 Hz at the top edge of the spectrogram strip. Render acoustic energy strictly in a scientific Inferno/Magma heat palette where pure #000000 black = silence, deep violet/indigo = very quiet, magenta/crimson = soft, bright orange = moderate, and glowing pale yellow-white = loudest peak. Keep silent regions pure #000000 black.
+
+Exact time-frequency acoustic content aligned to Frames 1 through 9:
+- Far left (0-22%, Frames 1-2) and far right (78-100%, Frames 8-9): Pure #000000 black silence.
+- Three distinct separated melodic whistled bird-call phrases across 22-78% (Frames 3, 5, and 7) separated by narrow pure-black breath gaps at ~36-42% and ~58-64%:
+  1. First phrase (23-36%): Bright yellow-white smoothly down-sweeping then rising arched whistle fundamental ribbon between 1.5 kHz and 2.8 kHz.
+  2. Second phrase (43-57%): Bright glowing arched whistle fundamental sweeping cleanly from 1.8 kHz up to 3.8 kHz and curving gently down.
+  3. Third phrase (64-77%): Crisp two-part arched whistle fundamental curving smoothly between 1.2 kHz and 3.2 kHz.
+- Directly above each of the three bright fundamental curves, draw crisp fainter parallel orange-to-magenta 2nd harmonic and deep-violet 3rd harmonic overtone ribbons tracing the exact same smooth frequency contour against pure #000000 black silence. Zero background noise and zero musical note symbols.
+
+STRICT PROHIBITIONS FOR THE SPECTROGRAM AND SEAM:
+NO axes, NO L-shaped border lines, NO tick marks, NO gridlines, NO baseline bar, NO horizontal border or divider line between the sprite zone and the spectrogram, NO panel dividers, NO text labels, NO frequency or time captions, NO colorbar, NO waveform line, and NO musical note icons anywhere inside the spectrogram.</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">369 likes · 670 bookmarks · 32,890 views — <a href="https://x.com/fofrAI/status/2130742065646682340">@fofrAI</a> (prompt by Neon)</p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
       </div>
     </article>
+
     <article class="card">
-      <img src="assets/style-noir.jpg" alt="Mono Noir style pack preview — a monochrome editorial photograph">
+      <img src="assets/style-noir.jpg" alt="Mono Noir poster: silver-haired architect, giant lowercase headline focus outlasts noise">
       <div class="body">
-        <div class="tags"><span class="tag">GPT Image 2</span><span class="tag">Style packs</span></div>
-        <h3>JSON style packs you plug into any prompt</h3>
-        <p class="desc">Instead of one magic sentence, the style lives in a structured JSON block (palette, lighting, texture, lens) that you attach to any subject prompt. Swap the pack, keep the subject — the look changes completely. The prompt below is the Mono Noir pack's rendered final prompt, verbatim from the cookbook.</p>
-        <div class="prompt-wrap"><div class="prompt">A monochrome editorial photograph of a woman with dark curly hair leaning against a window frame, her face hidden behind a film camera, wearing a knit sweater and jeans. High-contrast black and white, deep shadows, film grain.</div><button class="copy-btn" type="button">Copy</button></div>
-        <p class="meta">966 stars — <a href="https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook">AI-Visual-Prompt-Cookbook</a> (351 style packs, MIT)</p>
-        <a class="cta" href="https://gogenify.com">Try this play in Genify →</a>
+        <div class="tags"><span class="tag">GPT Image 2</span><span class="tag">Style pack</span></div>
+        <h3>Mono Noir poster — the exact final prompt</h3>
+        <p class="desc">From a JSON style pack; this is the rendered prompt that made this poster.</p>
+        <div class="prompt-wrap"><div class="prompt">Create a 16:9 monochrome editorial poster in the Mono Noir Type Portrait Poster Style. Style fidelity lock: black-and-white photographic portrait, deep charcoal background, giant lowercase left-aligned headline, first word in a white label, remaining words in white, high contrast, sparse negative space, close crop. Source content to avoid: no young woman with blunt bangs, no freckles close-up, no discipline beats procrastination text, no copied face or exact source crop. Scene: a tired architect with silver hair studying a folded blueprint in a late-night pause with a rolled plan tube and a pencil held low in a dim concrete studio after midnight. Background elements: soft charcoal wall gradient, blurred drafting table edge, deep empty space. Wardrobe and styling: dark work jacket over a plain black shirt. Composition: one large high-contrast black-and-white photographic subject, close crop, deep charcoal background, sparse negative space, shallow depth of field, serious noir editorial mood. If the aspect ratio is 16:9, make a landscape poster with the subject weighted to the right side and the headline block on the left. If the aspect ratio is 9:16, make a vertical poster with the headline stacked in the upper-left or middle-left field and the subject cropped large on the right or lower-right. Typography: render the exact readable lowercase headline text "focus outlasts noise." as three short left-aligned lines with tight leading; put the first headline word as black type inside a crisp white rectangular label, then set the remaining lines in heavy white type directly on the dark background. Add "studio log 02:14" only as tiny unobtrusive white microcopy if it fits. Use a tiny white plus only as a minimal typographic mark. Keep type sharp, flat, square-cornered, and massive. Photo treatment: realistic black-and-white studio photography, strong shadow falloff, visible facial or fabric texture, subtle grain, no color, no illustration, no collage, no extra panels, no logos, no watermark.</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">966 stars · 351 style packs — <a href="https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook">AI-Visual-Prompt-Cookbook</a></p>
+        <a class="cta" href="https://gogenify.com">Try it in Genify →</a>
       </div>
     </article>
+
   </div>
 </section>
+
 <section class="wrap" id="video" data-cat="video">
-  <div class="sec-head"><h2>Video plays</h2><p>Structures, not magic sentences — one motion per clip.</p></div>
+  <div class="sec-head"><h2>Video plays</h2><p>Fill-in templates, one motion per clip.</p></div>
   <div class="grid">
+
     <article class="card">
-      <img src="assets/video-camera.jpg" alt="A story scene still used as the visual anchor for a camera-language clip">
+      <img src="assets/video-camera.jpg" alt="Story scene still, the kind of frame you animate with one camera move">
       <div class="body">
-        <div class="tags"><span class="tag">Template</span><span class="tag">All models</span></div>
+        <div class="tags"><span class="tag">Template</span><span class="tag">Camera</span></div>
         <h3>Camera language block</h3>
-        <p class="desc">The block most beginners omit. One camera instruction per clip; stacking three moves in one generation is the fastest way to get mush. Phrases that survive across Veo, Kling, Seedance and the Wan family: slow push-in, tracking shot, static shot.</p>
+        <p class="desc">One camera move per clip. Stacking three is how you get mush.</p>
         <div class="prompt-wrap"><div class="prompt">[Subject and action]. Camera: [slow push-in / steady tracking shot / static tripod shot / gentle handheld sway / slow orbit]. Light: [golden hour / overcast soft light / neon night]. Mood: [one or two words]. No cuts, one continuous shot.</div><button class="copy-btn" type="button">Copy</button></div>
         <a class="cta ghost" href="video-prompts.md">Full video templates →</a>
       </div>
     </article>
+
     <article class="card">
-      <img src="assets/video-firstlast.jpg" alt="First frame and last frame of the same scene, side by side">
+      <img src="assets/video-firstlast.jpg" alt="First frame and last frame of one scene, side by side">
       <div class="body">
         <div class="tags"><span class="tag">Template</span><span class="tag">First / last frame</span></div>
         <h3>First-frame to last-frame control</h3>
-        <p class="desc">For models that accept a first and last frame: lock both ends, allow exactly one motion in between. Two motions is where faces and hands start paying for it. The pair above is two stills from one tested story set, used as the two ends.</p>
+        <p class="desc">Lock both ends, allow exactly one motion in between.</p>
         <div class="prompt-wrap"><div class="prompt">Start exactly on the provided first frame. [One simple motion]. End exactly on the provided last frame. Keep the character's face, outfit and proportions unchanged throughout.</div><button class="copy-btn" type="button">Copy</button></div>
         <a class="cta ghost" href="video-prompts.md">Full video templates →</a>
       </div>
     </article>
+
     <article class="card">
-      <img src="assets/video-story.jpg" alt="A market scene still from a tested story set, ready to animate">
+      <img src="assets/video-story.jpg" alt="Market scene still from a tested story set">
       <div class="body">
         <div class="tags"><span class="tag">Template</span><span class="tag">Story to clip</span></div>
-        <h3>Story-to-clip sequence</h3>
-        <p class="desc">Generate three keyframes as still images first, then animate each: wide shot, medium action shot, close-up reaction. A video model improvising a face for five seconds drifts further than an image model drawing it once — lock the face in a still, spend the video budget on motion only.</p>
+        <h3>Animate a still, keep the style</h3>
+        <p class="desc">Lock the face in a still first; spend the video budget on motion only.</p>
         <div class="prompt-wrap"><div class="prompt">The same character from the reference image performs [one small action]. Preserve the illustration style exactly — same line work, same palette, no photorealism. Camera static. Loop-friendly ending.</div><button class="copy-btn" type="button">Copy</button></div>
         <a class="cta" href="https://gogenify.com">Build the keyframes in Genify →</a>
       </div>
     </article>
+
   </div>
 </section>
+
 <section class="wrap" id="skills" data-cat="skills">
-  <div class="sec-head"><h2>Skills</h2><p>Prompts packaged as installable agent skills — install once, call by name.</p></div>
+  <div class="sec-head"><h2>Skills</h2><p>Install once, call by name.</p></div>
   <div class="grid">
+
     <article class="card">
-      <img src="assets/skill-director.jpg" alt="A story scene still, the kind of frame the director skill plans shot by shot">
+      <img src="assets/skill-director.jpg" alt="Story scene still, planned shot by shot">
       <div class="body">
-        <div class="tags"><span class="tag">Skill</span><span class="tag">Multi-model</span></div>
+        <div class="tags"><span class="tag">Skill</span><span class="tag">Directing</span></div>
         <h3>AI film-director skill</h3>
-        <p class="desc">A production-grade directing method packaged as a skill: every shot is built from desire + obstacle + geometry + eyeline + rhythm, and empty words (cinematic, epic, stunning) are banned. Covers Seedance 2.5, Kling 3.0, Veo 3.1, Nano Banana 3 and GPT Image 2.6.</p>
+        <p class="desc">Every shot = desire + obstacle + geometry + eyeline + rhythm. Empty words banned.</p>
         <div class="prompt-wrap"><div class="prompt">npx skills add smixs/visual-skills</div><button class="copy-btn" type="button">Copy</button></div>
-        <p class="meta">870 stars · 103 forks — <a href="https://github.com/smixs/visual-skills">smixs/visual-skills</a></p>
+        <p class="meta">870 stars — <a href="https://github.com/smixs/visual-skills">smixs/visual-skills</a></p>
         <a class="cta ghost" href="https://github.com/smixs/visual-skills">Get the skill →</a>
       </div>
     </article>
+
     <article class="card">
-      <img src="assets/nb3-outfit.jpg" alt="A full-body character separated onto a flat background, ready for Live2D rigging">
+      <img src="assets/nb3-outfit.jpg" alt="Character separated cleanly onto a flat background, ready to rig">
       <div class="body">
         <div class="tags"><span class="tag">Skill</span><span class="tag hot">Nano Banana 3</span></div>
-        <h3>NB3 Live2D &amp; parallax skills</h3>
-        <p class="desc">The layer-splitting play above, packaged as installable skills, backed by a 456-case library (70 with full original prompts). One command installs the Live2D prep workflow; a second installs the parallax-website workflow. The character above is the split-and-replace-outfit variant mid-workflow: separated cleanly onto a flat background, ready to rig.</p>
+        <h3>NB3 Live2D prep skill</h3>
+        <p class="desc">The layer-splitting plays above, packaged as an installable workflow.</p>
         <div class="prompt-wrap"><div class="prompt">npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-live2d</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">456 cases — <a href="https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library">EvoLinkAI library</a></p>
         <a class="cta ghost" href="https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library">Get the skill →</a>
       </div>
     </article>
+
     <article class="card">
-      <img src="assets/skill-character.jpg" alt="A character sample produced with the vault's own character-sheet method">
+      <img src="assets/skill-character.jpg" alt="Character sample made with the vault's character-sheet method">
       <div class="body">
         <div class="tags"><span class="tag tested">✅ Ours</span><span class="tag">Skill</span></div>
         <h3>Character sheet &amp; storyboard sequence</h3>
-        <p class="desc">Our own two skills, distilled from the tested manga sets below: one builds a verbatim character anchor that survives scene after scene; the other turns story beats into a sequence of scene prompts sharing that anchor and one style block.</p>
+        <p class="desc">Our two skills: a verbatim character anchor, then scene prompts that share it.</p>
         <div class="prompt-wrap"><div class="prompt">Copy skills/character-sheet and skills/storyboard-sequence from this repo into your agent's skills folder.</div><button class="copy-btn" type="button">Copy</button></div>
-        <p class="meta">From the vault repo — <a href="skills/README.md">skills/README.md</a></p>
-        <a class="cta" href="https://gogenify.com">See the method run in Genify →</a>
+        <p class="meta">From this repo — <a href="skills/README.md">skills/README.md</a></p>
+        <a class="cta" href="https://gogenify.com">See it run in Genify →</a>
       </div>
     </article>
+
   </div>
 </section>
+
 <section class="wrap" id="manga" data-cat="manga">
-  <div class="sec-head"><h2>Manga &amp; story sets ✅</h2><p>Run by us in production. Defects documented, not hidden.</p></div>
+  <div class="sec-head"><h2>Manga &amp; story sets ✅</h2><p>Run by us. Defects noted, not hidden.</p></div>
   <div class="grid">
+
     <article class="card">
       <img src="assets/milo-gouache-set.jpg" alt="Milo and Biscuit in four scenes, modern gouache flat style">
       <div class="body">
-        <div class="tags"><span class="tag tested">✅ Tested</span><span class="tag">Story set</span></div>
-        <h3>Milo &amp; Biscuit — modern gouache set</h3>
-        <p class="desc">The method: one character anchor plus one style block, repeated verbatim in every scene prompt; only the scene sentence changes. Palette, brushwork and the boy held across all four scenes. Honest defects: the dog drifted in every scene (one anchor line is not enough for an animal sidekick), and the house changed because it was never anchored.</p>
+        <div class="tags"><span class="tag tested">✅ Tested</span><span class="tag">Anchor + style</span></div>
+        <h3>Milo &amp; Biscuit — gouache story set</h3>
+        <p class="desc">Repeat anchor + style verbatim, change only the scene sentence. Dog still drifted; house was never anchored.</p>
         <div class="prompt-wrap"><div class="prompt">Anchor: Milo, a 7-year-old boy with messy chestnut-brown hair, freckles, a green hooded raincoat, mustard-yellow sweater, blue jeans and red sneakers; and Biscuit, a small brown-and-white dog with floppy ears and a red collar.
 Style: Contemporary gouache picture-book illustration: flat bold shapes, limited palette of deep teal, rust orange, mustard and cream, visible dry-brush texture and paper grain, strong silhouettes, generous negative space.</div><button class="copy-btn" type="button">Copy</button></div>
-        <p class="meta">Full set, scene prompts and defect notes — <a href="manga-prompts.md">manga-prompts.md</a></p>
-        <a class="cta" href="https://gogenify.com">Make a full story with this method in Genify →</a>
+        <p class="meta">Scene prompts + defect notes — <a href="manga-prompts.md">manga-prompts.md</a></p>
+        <a class="cta" href="https://gogenify.com">Make a story like this in Genify →</a>
       </div>
     </article>
+
     <article class="card">
       <img src="assets/emma-market.jpg" alt="Crochet-style picture book scene at a market stall">
       <div class="body">
-        <div class="tags"><span class="tag tested">✅ Tested</span><span class="tag">Method</span></div>
-        <h3>Crochet style lock — a delivered sample book</h3>
-        <p class="desc">For a handcrafted look, a material style can carry a character better than a drawing style. Production method from a real delivered book: one photo as character reference, a locked crochet style, only the scene sentence changes per page. The one failure was scale — fixed by adding a single scale sentence and regenerating that one page, not the whole book.</p>
+        <div class="tags"><span class="tag tested">✅ Tested</span><span class="tag">Style lock</span></div>
+        <h3>Crochet style lock — delivered sample book</h3>
+        <p class="desc">One photo as character reference, one locked craft style, one scene sentence per page.</p>
         <div class="prompt-wrap"><div class="prompt">Method: upload one photo as the character reference → lock a named craft style → per page, change only the scene sentence. Scale fix: "the girl is half the height of the door".</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">Full method note — <a href="manga-prompts.md">manga-prompts.md</a></p>
         <a class="cta" href="https://gogenify.com">Make a book like this in Genify →</a>
       </div>
     </article>
+
   </div>
 </section>
+
 <footer class="wrap">
-  <p>Maintained by the team behind <a href="https://gogenify.com">Genify</a> — turn a story into an illustrated manga or storybook with the same character on every page.<br>
-  Full prompt files, sources and contribution rules live in the <a href="https://github.com/Lemon-InfinityOne/ai-prompt-vault">GitHub repo</a>. Updated every few hours as new plays land.</p>
+  <p>Maintained by the team behind <a href="https://gogenify.com">Genify</a> — same character on every page of your story.<br>
+  Sources and contribution rules in the <a href="https://github.com/Lemon-InfinityOne/ai-prompt-vault">GitHub repo</a>. New plays land every few hours.</p>
 </footer>
+
 <script>
 document.querySelectorAll('.copy-btn').forEach(function(btn){
   btn.addEventListener('click', function(){
-    var text = btn.parentElement.querySelector('.prompt').innerText.replace(/^PROMPT — TAP COPY\s*/,'');
+    var text = btn.parentElement.querySelector('.prompt').innerText.replace(/^PROMPT\s*/,'');
     function done(){ btn.textContent='Copied ✓'; btn.classList.add('done'); setTimeout(function(){btn.textContent='Copy'; btn.classList.remove('done');},1600); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
