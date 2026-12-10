@@ -106,9 +106,9 @@ Found a play worth keeping, or ran one of ours and got a better result? Open an 
 
 <div align="center">
 
-Maintained by the team behind **[Genify](https://gogenify.com)** — turn a story into an illustrated manga or storybook with the same character on every page.
+Maintained by the team behind **[Genify](https://gogenify.com/r/6TMum7Ps1Gpv)** — turn a story into an illustrated manga or storybook with the same character on every page.
 
-**[🌐 Open the vault](https://lemon-infinityone.github.io/ai-prompt-vault/)** · **[Try Genify](https://gogenify.com)**
+**[🌐 Open the vault](https://lemon-infinityone.github.io/ai-prompt-vault/)** · **[Try Genify](https://gogenify.com/r/6TMum7Ps1Gpv)**
 
 </div>
 
