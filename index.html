@@ -18,23 +18,27 @@
   body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  header{padding:72px 0 8px;text-align:center}
+  header{padding:64px 0 4px;text-align:center}
   .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 14px;border-radius:999px}
-  h1{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:22px 0 14px}
+  h1{font-size:50px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:22px 0 14px}
   .sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto}
-  .principles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
+  .principles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 4px}
   .principles span{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
-  nav.toc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:30px 0 6px}
-  nav.toc a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
-  nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
-  section{padding:44px 0 8px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
-  .sec-head h2{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .filterbar{position:sticky;top:0;z-index:20;background:rgba(250,249,247,.92);backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:18px;border-bottom:1px solid var(--line)}
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .filters button{font-family:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .filters button:hover{border-color:var(--accent);color:var(--accent)}
+  .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  section{padding:40px 0 4px}
+  section.hidden{display:none}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+  .sec-head h2{font-size:29px;font-weight:800;letter-spacing:-.02em}
   .sec-head p{color:var(--muted);font-size:15px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:20px}
+  .subhead{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:26px 0 2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:16px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--chip)}
-  .card .tile{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2b2b30,#57545e);color:#f5f2ea;font-weight:700;font-size:20px;letter-spacing:.02em;text-align:center;padding:20px}
+  .card img.wide{aspect-ratio:16/7}
   .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
   .tags{display:flex;gap:6px;flex-wrap:wrap}
   .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
@@ -42,186 +46,216 @@
   .tag.tested{background:#e7f6ec;color:#1e7a3c}
   .card h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
   .desc{font-size:14.5px;color:var(--muted)}
+  .prompt-wrap{position:relative}
   .prompt{background:#fbfaf8;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#3d3a35;white-space:pre-wrap;word-break:break-word}
-  .prompt::before{content:"PROMPT";display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+  .prompt::before{content:"PROMPT — TAP COPY";display:block;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+  .copy-btn{position:absolute;top:8px;right:8px;font-family:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--ink);color:#fff;cursor:pointer}
+  .copy-btn:hover{background:var(--accent)}
+  .copy-btn.done{background:#1e7a3c}
   .meta{font-size:12.5px;color:var(--muted);margin-top:auto}
   .meta a{color:var(--accent);text-decoration:none;font-weight:600}
   .cta{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 18px;border-radius:12px;justify-content:center}
   .cta:hover{background:var(--accent)}
   .cta.ghost{background:var(--accent-soft);color:var(--accent)}
-  footer{padding:56px 0 64px;text-align:center;color:var(--muted);font-size:14px}
+  footer{padding:54px 0 64px;text-align:center;color:var(--muted);font-size:14px}
   footer a{color:var(--accent);text-decoration:none;font-weight:600}
-  @media(max-width:640px){h1{font-size:38px}header{padding-top:48px}}
+  @media(max-width:640px){h1{font-size:36px}header{padding-top:44px}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <span class="kicker">AI Prompt Vault</span>
   <h1>One play. One prompt.<br>One result you can see.</h1>
-  <p class="sub">Most prompt libraries dump thousands of scraped posts. This vault keeps only the plays that are actually moving right now — one representative prompt per play, with its result image, its real engagement numbers, and a way to try it yourself.</p>
+  <p class="sub">Most prompt libraries dump thousands of scraped posts. This vault keeps only the plays that are actually moving right now — one representative prompt per play, a result image on every card, the real engagement numbers, and a copy button on every prompt.</p>
   <div class="principles">
-    <span>One play, one prompt</span><span>Result image on every play</span><span>Real numbers, collected fresh</span><span>Tested plays marked ✅</span>
+    <span>One play, one prompt</span><span>Result image on every play</span><span>Copy any prompt in one tap</span><span>Real numbers, collected fresh</span><span>Tested plays marked ✅</span>
   </div>
-  <nav class="toc">
-    <a href="#image">Image plays</a><a href="#video">Video plays</a><a href="#skills">Skills</a><a href="#manga">Manga &amp; story sets ✅</a>
-  </nav>
 </header>
-
-<section class="wrap" id="image">
+<div class="filterbar">
+  <div class="wrap filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="image">Image</button>
+    <button data-filter="video">Video</button>
+    <button data-filter="skills">Skills</button>
+    <button data-filter="manga">Manga &amp; story sets ✅</button>
+  </div>
+</div>
+<section class="wrap" id="image" data-cat="image">
   <div class="sec-head"><h2>Image plays</h2><p>Collected from live posts, deduplicated by play.</p></div>
+  <p class="subhead">Layer splitting</p>
   <div class="grid">
-
     <article class="card">
-      <img src="assets/nb3-layers.jpg" alt="One illustration split into background, character, items, OpenPose and depth map layers">
+      <img class="wide" src="assets/nb3-layers.jpg" alt="Original illustration, then the split-out background, character and OpenPose skeleton">
       <div class="body">
         <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Layer splitting</span></div>
         <h3>Split one image into layers</h3>
-        <p class="desc">The breakout play of December 2026. One instruction splits a finished illustration into background, character, worn items, an OpenPose skeleton and a depth map — the starting point for Live2D rigging, outfit swaps and compositing. The same play in its most-liked form (split, then generate a replacement outfit) pulled 611 likes and 585 bookmarks.</p>
-        <div class="prompt">背景、人物、人物が着けているもの（アングルを維持）、OpenPose、Depth Mapで分けます</div>
+        <p class="desc">The breakout play of December 2026. One instruction splits a finished illustration into background, character, worn items, an OpenPose skeleton and a depth map — the strip above shows the original plus three of the five outputs. This is the starting point for Live2D rigging, outfit swaps and compositing. The same play in its most-liked form (split, then generate a replacement outfit) pulled 611 likes and 585 bookmarks.</p>
+        <div class="prompt-wrap"><div class="prompt">背景、人物、人物が着けているもの（アングルを維持）、OpenPose、Depth Mapで分けます</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">182 likes · 190 bookmarks · 12,825 views — <a href="https://x.com/riddi0908/status/2130465534869410204">@riddi0908 on X</a></p>
         <a class="cta" href="https://gogenify.com">Try this play in Genify →</a>
       </div>
     </article>
-
+  </div>
+  <p class="subhead">Game assets</p>
+  <div class="grid">
     <article class="card">
-      <img src="assets/nb3-sprite.jpg" alt="Red cardinal sprite sheet on a transparent background">
+      <img src="assets/nb3-sprite.jpg" alt="A 3x3 sprite sheet of a red cardinal with a sound spectrogram below it">
       <div class="body">
         <div class="tags"><span class="tag hot">Nano Banana 3</span><span class="tag">Sprite sheet</span></div>
-        <h3>Sprite sheet on a true transparent background</h3>
-        <p class="desc">A long-form spec that forces a real alpha channel (no white backdrop, no checkerboard fake) and lays out a 3×3 animation sprite sheet in one generation. Bookmarks beat likes almost 2:1 — people save this one to use it.</p>
-        <div class="prompt">Isolated on a transparent background with a true transparent alpha channel (no white background, no checkerboard pattern, no solid backdrop behind the sprites). Create a single 3:4 vertical composite image containing two tightly synchronized zones… (full prompt in the source post)</div>
-        <p class="meta">369 likes · 670 bookmarks · 32,890 views — <a href="https://x.com/fofrAI/status/2130742065646682340">@fofrAI on X</a></p>
+        <h3>A sprite sheet and its sound, in one image</h3>
+        <p class="desc">One generation produces both halves of a game asset: a 3×3 animation sprite sheet on top, and below it a spectrogram of the sound the creature makes, one segment per frame, timed to match. The prompt below is the archived original for this play (a snake version); the visual above is the same play run on a red cardinal.</p>
+        <div class="prompt-wrap"><div class="prompt">Make a sprite sheet of a green snake walking to the right on a white background, 10 frames. Below it, add a spectrogram chart of the slither sound it makes, one for each frame, using the same timing. Label the chart 'SPECTROGRAM — SLITHER SOUND (10 frames)' and label each section (S1, S2...). Put the frequency (in Hz) on the left side of the chart and time (in seconds) on the bottom.</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">Visual: <a href="https://x.com/fofrAI/status/2130742065646682340">@fofrAI on X</a> — 369 likes · 670 bookmarks · 32,890 views (collected 2026-12-10). Prompt archived in <a href="https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library">EvoLinkAI's NB3 case library</a>, case nb3-261.</p>
         <a class="cta" href="https://gogenify.com">Try this play in Genify →</a>
       </div>
     </article>
-
     <article class="card">
-      <div class="tile">Mono Noir<br><span style="font-weight:500;font-size:14px;opacity:.75">JSON style pack</span></div>
+      <img src="assets/style-noir.jpg" alt="Mono Noir style pack preview — a monochrome editorial photograph">
       <div class="body">
         <div class="tags"><span class="tag">GPT Image 2</span><span class="tag">Style packs</span></div>
         <h3>JSON style packs you plug into any prompt</h3>
-        <p class="desc">Instead of one magic sentence, the style lives in a structured JSON block (palette, lighting, texture, lens) that you attach to any subject prompt. Swap the pack, keep the subject — the look changes completely. The most complete open pack collection right now.</p>
-        <div class="prompt">Style pack "Mono Noir": monochrome noir grade, hard side light, deep blacks, film grain — attach the full JSON from the source repo to any subject prompt.</div>
-        <p class="meta">966 stars · 36 forks — <a href="https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook">AI-Visual-Prompt-Cookbook</a></p>
+        <p class="desc">Instead of one magic sentence, the style lives in a structured JSON block (palette, lighting, texture, lens) that you attach to any subject prompt. Swap the pack, keep the subject — the look changes completely. The prompt below is the Mono Noir pack's rendered final prompt, verbatim from the cookbook.</p>
+        <div class="prompt-wrap"><div class="prompt">A monochrome editorial photograph of a woman with dark curly hair leaning against a window frame, her face hidden behind a film camera, wearing a knit sweater and jeans. High-contrast black and white, deep shadows, film grain.</div><button class="copy-btn" type="button">Copy</button></div>
+        <p class="meta">966 stars — <a href="https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook">AI-Visual-Prompt-Cookbook</a> (351 style packs, MIT)</p>
         <a class="cta" href="https://gogenify.com">Try this play in Genify →</a>
       </div>
     </article>
-
   </div>
 </section>
-
-<section class="wrap" id="video">
+<section class="wrap" id="video" data-cat="video">
   <div class="sec-head"><h2>Video plays</h2><p>Structures, not magic sentences — one motion per clip.</p></div>
   <div class="grid">
-
     <article class="card">
+      <img src="assets/video-camera.jpg" alt="A story scene still used as the visual anchor for a camera-language clip">
       <div class="body">
         <div class="tags"><span class="tag">Template</span><span class="tag">All models</span></div>
         <h3>Camera language block</h3>
         <p class="desc">The block most beginners omit. One camera instruction per clip; stacking three moves in one generation is the fastest way to get mush. Phrases that survive across Veo, Kling, Seedance and the Wan family: slow push-in, tracking shot, static shot.</p>
-        <div class="prompt">[Subject and action]. Camera: [slow push-in / steady tracking shot / static tripod shot / gentle handheld sway / slow orbit]. Light: [golden hour / overcast soft light / neon night]. Mood: [one or two words]. No cuts, one continuous shot.</div>
+        <div class="prompt-wrap"><div class="prompt">[Subject and action]. Camera: [slow push-in / steady tracking shot / static tripod shot / gentle handheld sway / slow orbit]. Light: [golden hour / overcast soft light / neon night]. Mood: [one or two words]. No cuts, one continuous shot.</div><button class="copy-btn" type="button">Copy</button></div>
         <a class="cta ghost" href="video-prompts.md">Full video templates →</a>
       </div>
     </article>
-
     <article class="card">
+      <img src="assets/video-firstlast.jpg" alt="First frame and last frame of the same scene, side by side">
       <div class="body">
         <div class="tags"><span class="tag">Template</span><span class="tag">First / last frame</span></div>
         <h3>First-frame to last-frame control</h3>
-        <p class="desc">For models that accept a first and last frame: lock both ends, allow exactly one motion in between. Two motions is where faces and hands start paying for it.</p>
-        <div class="prompt">Start exactly on the provided first frame. [One simple motion]. End exactly on the provided last frame. Keep the character's face, outfit and proportions unchanged throughout.</div>
+        <p class="desc">For models that accept a first and last frame: lock both ends, allow exactly one motion in between. Two motions is where faces and hands start paying for it. The pair above is two stills from one tested story set, used as the two ends.</p>
+        <div class="prompt-wrap"><div class="prompt">Start exactly on the provided first frame. [One simple motion]. End exactly on the provided last frame. Keep the character's face, outfit and proportions unchanged throughout.</div><button class="copy-btn" type="button">Copy</button></div>
         <a class="cta ghost" href="video-prompts.md">Full video templates →</a>
       </div>
     </article>
-
     <article class="card">
+      <img src="assets/video-story.jpg" alt="A market scene still from a tested story set, ready to animate">
       <div class="body">
         <div class="tags"><span class="tag">Template</span><span class="tag">Story to clip</span></div>
         <h3>Story-to-clip sequence</h3>
         <p class="desc">Generate three keyframes as still images first, then animate each: wide shot, medium action shot, close-up reaction. A video model improvising a face for five seconds drifts further than an image model drawing it once — lock the face in a still, spend the video budget on motion only.</p>
-        <div class="prompt">The same character from the reference image performs [one small action]. Preserve the illustration style exactly — same line work, same palette, no photorealism. Camera static. Loop-friendly ending.</div>
+        <div class="prompt-wrap"><div class="prompt">The same character from the reference image performs [one small action]. Preserve the illustration style exactly — same line work, same palette, no photorealism. Camera static. Loop-friendly ending.</div><button class="copy-btn" type="button">Copy</button></div>
         <a class="cta" href="https://gogenify.com">Build the keyframes in Genify →</a>
       </div>
     </article>
-
   </div>
 </section>
-
-<section class="wrap" id="skills">
+<section class="wrap" id="skills" data-cat="skills">
   <div class="sec-head"><h2>Skills</h2><p>Prompts packaged as installable agent skills — install once, call by name.</p></div>
   <div class="grid">
-
     <article class="card">
+      <img src="assets/skill-director.jpg" alt="A story scene still, the kind of frame the director skill plans shot by shot">
       <div class="body">
         <div class="tags"><span class="tag">Skill</span><span class="tag">Multi-model</span></div>
         <h3>AI film-director skill</h3>
         <p class="desc">A production-grade directing method packaged as a skill: every shot is built from desire + obstacle + geometry + eyeline + rhythm, and empty words (cinematic, epic, stunning) are banned. Covers Seedance 2.5, Kling 3.0, Veo 3.1, Nano Banana 3 and GPT Image 2.6.</p>
-        <div class="prompt">npx skills add smixs/visual-skills</div>
+        <div class="prompt-wrap"><div class="prompt">npx skills add smixs/visual-skills</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">870 stars · 103 forks — <a href="https://github.com/smixs/visual-skills">smixs/visual-skills</a></p>
         <a class="cta ghost" href="https://github.com/smixs/visual-skills">Get the skill →</a>
       </div>
     </article>
-
     <article class="card">
+      <img src="assets/nb3-outfit.jpg" alt="A full-body character separated onto a flat background, ready for Live2D rigging">
       <div class="body">
         <div class="tags"><span class="tag">Skill</span><span class="tag hot">Nano Banana 3</span></div>
         <h3>NB3 Live2D &amp; parallax skills</h3>
-        <p class="desc">The layer-splitting play above, packaged as installable skills, backed by a 456-case library (70 with full original prompts). One command installs the Live2D prep workflow; a second installs the parallax-website workflow.</p>
-        <div class="prompt">npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-live2d</div>
+        <p class="desc">The layer-splitting play above, packaged as installable skills, backed by a 456-case library (70 with full original prompts). One command installs the Live2D prep workflow; a second installs the parallax-website workflow. The character above is the split-and-replace-outfit variant mid-workflow: separated cleanly onto a flat background, ready to rig.</p>
+        <div class="prompt-wrap"><div class="prompt">npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-live2d</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">456 cases — <a href="https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library">EvoLinkAI library</a></p>
         <a class="cta ghost" href="https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library">Get the skill →</a>
       </div>
     </article>
-
     <article class="card">
+      <img src="assets/skill-character.jpg" alt="A character sample produced with the vault's own character-sheet method">
       <div class="body">
         <div class="tags"><span class="tag tested">✅ Ours</span><span class="tag">Skill</span></div>
         <h3>Character sheet &amp; storyboard sequence</h3>
         <p class="desc">Our own two skills, distilled from the tested manga sets below: one builds a verbatim character anchor that survives scene after scene; the other turns story beats into a sequence of scene prompts sharing that anchor and one style block.</p>
-        <div class="prompt">Copy skills/character-sheet and skills/storyboard-sequence from this repo into your agent's skills folder.</div>
+        <div class="prompt-wrap"><div class="prompt">Copy skills/character-sheet and skills/storyboard-sequence from this repo into your agent's skills folder.</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">From the vault repo — <a href="skills/README.md">skills/README.md</a></p>
         <a class="cta" href="https://gogenify.com">See the method run in Genify →</a>
       </div>
     </article>
-
   </div>
 </section>
-
-<section class="wrap" id="manga">
+<section class="wrap" id="manga" data-cat="manga">
   <div class="sec-head"><h2>Manga &amp; story sets ✅</h2><p>Run by us in production. Defects documented, not hidden.</p></div>
   <div class="grid">
-
     <article class="card">
       <img src="assets/milo-gouache-set.jpg" alt="Milo and Biscuit in four scenes, modern gouache flat style">
       <div class="body">
         <div class="tags"><span class="tag tested">✅ Tested</span><span class="tag">Story set</span></div>
         <h3>Milo &amp; Biscuit — modern gouache set</h3>
         <p class="desc">The method: one character anchor plus one style block, repeated verbatim in every scene prompt; only the scene sentence changes. Palette, brushwork and the boy held across all four scenes. Honest defects: the dog drifted in every scene (one anchor line is not enough for an animal sidekick), and the house changed because it was never anchored.</p>
-        <div class="prompt">Anchor: Milo, a 7-year-old boy with messy chestnut-brown hair, freckles, a green hooded raincoat, mustard-yellow sweater, blue jeans and red sneakers; and Biscuit, a small brown-and-white dog with floppy ears and a red collar.
-Style: Contemporary gouache picture-book illustration: flat bold shapes, limited palette of deep teal, rust orange, mustard and cream, visible dry-brush texture and paper grain, strong silhouettes, generous negative space.</div>
+        <div class="prompt-wrap"><div class="prompt">Anchor: Milo, a 7-year-old boy with messy chestnut-brown hair, freckles, a green hooded raincoat, mustard-yellow sweater, blue jeans and red sneakers; and Biscuit, a small brown-and-white dog with floppy ears and a red collar.
+Style: Contemporary gouache picture-book illustration: flat bold shapes, limited palette of deep teal, rust orange, mustard and cream, visible dry-brush texture and paper grain, strong silhouettes, generous negative space.</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">Full set, scene prompts and defect notes — <a href="manga-prompts.md">manga-prompts.md</a></p>
         <a class="cta" href="https://gogenify.com">Make a full story with this method in Genify →</a>
       </div>
     </article>
-
     <article class="card">
       <img src="assets/emma-market.jpg" alt="Crochet-style picture book scene at a market stall">
       <div class="body">
         <div class="tags"><span class="tag tested">✅ Tested</span><span class="tag">Method</span></div>
         <h3>Crochet style lock — a delivered sample book</h3>
         <p class="desc">For a handcrafted look, a material style can carry a character better than a drawing style. Production method from a real delivered book: one photo as character reference, a locked crochet style, only the scene sentence changes per page. The one failure was scale — fixed by adding a single scale sentence and regenerating that one page, not the whole book.</p>
-        <div class="prompt">Method: upload one photo as the character reference → lock a named craft style → per page, change only the scene sentence. Scale fix: "the girl is half the height of the door".</div>
+        <div class="prompt-wrap"><div class="prompt">Method: upload one photo as the character reference → lock a named craft style → per page, change only the scene sentence. Scale fix: "the girl is half the height of the door".</div><button class="copy-btn" type="button">Copy</button></div>
         <p class="meta">Full method note — <a href="manga-prompts.md">manga-prompts.md</a></p>
         <a class="cta" href="https://gogenify.com">Make a book like this in Genify →</a>
       </div>
     </article>
-
   </div>
 </section>
-
 <footer class="wrap">
   <p>Maintained by the team behind <a href="https://gogenify.com">Genify</a> — turn a story into an illustrated manga or storybook with the same character on every page.<br>
   Full prompt files, sources and contribution rules live in the <a href="https://github.com/Lemon-InfinityOne/ai-prompt-vault">GitHub repo</a>. Updated every few hours as new plays land.</p>
 </footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var text = btn.parentElement.querySelector('.prompt').innerText.replace(/^PROMPT — TAP COPY\s*/,'');
+    function done(){ btn.textContent='Copied ✓'; btn.classList.add('done'); setTimeout(function(){btn.textContent='Copy'; btn.classList.remove('done');},1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+});
+document.querySelectorAll('.filters button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filters button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    document.querySelectorAll('section[data-cat]').forEach(function(sec){
+      sec.classList.toggle('hidden', f !== 'all' && sec.getAttribute('data-cat') !== f);
+    });
+    if (f !== 'all') {
+      var target = document.querySelector('section[data-cat="'+f+'"]');
+      if (target) target.scrollIntoView({behavior:'smooth'});
+    } else { window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+});
+</script>
 </body>
 </html>
