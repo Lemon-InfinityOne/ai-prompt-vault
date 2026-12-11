@@ -2,11 +2,13 @@
 
 <img src="assets/social-preview.png" alt="AI Prompt Vault" width="100%">
 
-# AI Prompt Vault
+# 爆火 Nano 玩法 · Prompt 一键复刻
 
-### Copy the prompt. Get this exact result.
+### AI Prompt Vault — Copy the prompt. Get this exact result.
 
-**The newest AI model plays — image, video, installable skills, manga — each one a card with the result and the exact prompt that produced it.**
+**Nano Banana 3 最新爆火玩法全收录：Live2D、拆图层、滚动视差、一张图做游戏、感知图、漫画、360 全景。效果图与 prompt 同帖同源，复制就能一键复刻同款。**
+
+The newest AI model plays — image, video, installable skills, manga — each one a card with the result and the exact prompt that produced it.
 
 [**🌐 Browse the vault**](https://lemon-infinityone.github.io/ai-prompt-vault/) · [Image plays](image-prompts.md) · [Video plays](video-prompts.md) · [Skills](skills/README.md) · [Manga sets ✅](manga-prompts.md)
 
