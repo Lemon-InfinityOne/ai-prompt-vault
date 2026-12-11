@@ -2,11 +2,11 @@
 
 <img src="assets/social-preview.png" alt="AI Prompt Vault" width="100%">
 
-# 爆火 Nano 玩法 · Prompt 一键复刻
+# 大香蕉3 邪修玩法 · Prompt 一键复刻（附提示词）
 
 ### AI Prompt Vault — Copy the prompt. Get this exact result.
 
-**Nano Banana 3 最新爆火玩法全收录：Live2D、拆图层、滚动视差、一张图做游戏、感知图、漫画、360 全景。效果图与 prompt 同帖同源，复制就能一键复刻同款。**
+**大香蕉3（Nano Banana 3）邪修玩法全收录，附提示词：拆图层、深度图、法线图、透明 PNG、Live2D、滚动视差、一张图做游戏、漫画、360 全景。效果图与 prompt 同帖同源，复制就能一键复刻同款。Copy-paste Nano Banana 3 prompts: layer decomposition, depth map, normal map, transparent PNG, Live2D workflow.**
 
 The newest AI model plays — image, video, installable skills, manga — each one a card with the result and the exact prompt that produced it.
 
