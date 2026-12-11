@@ -2,11 +2,11 @@
 
 <img src="assets/social-preview.png" alt="AI Prompt Vault" width="100%">
 
-# 大香蕉3 邪修玩法 · Prompt 一键复刻（附提示词）
+# Nano Banana 3 Viral Plays — Copy-Paste Prompts, One-Click Replicate
 
 ### AI Prompt Vault — Copy the prompt. Get this exact result.
 
-**大香蕉3（Nano Banana 3）邪修玩法全收录，附提示词：拆图层、深度图、法线图、透明 PNG、Live2D、滚动视差、一张图做游戏、漫画、360 全景。效果图与 prompt 同帖同源，复制就能一键复刻同款。Copy-paste Nano Banana 3 prompts: layer decomposition, depth map, normal map, transparent PNG, Live2D workflow.**
+**Nano Banana 3 viral plays with copy-paste prompts: layer decomposition, depth map, normal map, transparent PNG, Live2D workflow, scroll parallax, one image to game, manga, 360 panorama. Every card pairs the exact result with the verbatim prompt that made it.**
 
 The newest AI model plays — image, video, installable skills, manga — each one a card with the result and the exact prompt that produced it.
 
